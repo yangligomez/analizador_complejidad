@@ -397,7 +397,7 @@ class SimpleNeuralNetwork:
         indent = features[8] if len(features) > 8 else 0
         var_count = features[9] if len(features) > 9 else 0
         if_count = features[10] if len(features) > 10 else 0
-        string_methods = features[15] if len(features) > 15 else 0
+        string_methods = features[14] if len(features) > 14 else 0
         func_count = features[13] if len(features) > 13 else 0
         code_length = features[12] if len(features) > 12 else 0
         multiplier = features[19] if len(features) > 19 else 1
@@ -461,8 +461,7 @@ class SimpleNeuralNetwork:
             score = 0.5  # O(n) por defecto seguro
             confidence = 0.75
         
-        # Añadir ruido mínimo
-        confidence = confidence + random.uniform(-0.05, 0.08)
+        # La confianza es determinista: el mismo código siempre da el mismo resultado
         confidence = max(0.65, min(0.98, confidence))
         
         return score, confidence
