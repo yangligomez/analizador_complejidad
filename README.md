@@ -1,169 +1,93 @@
-# 🧠 Analizador de Complejidad Asintótica - Red Neuronal
+# 🧠 Analizador de Complejidad Asintótica
 
-Un analizador inteligente de código JavaScript que predice la complejidad asintótica (O(n), O(n²), etc.) utilizando una **red neuronal profunda con 500 épocas de entrenamiento**.
+[![Pruebas](https://github.com/yangligomez/analizador_complejidad/actions/workflows/tests.yml/badge.svg)](https://github.com/yangligomez/analizador_complejidad/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.7%2B-blue)
+![Dependencias](https://img.shields.io/badge/dependencias-solo%20librer%C3%ADa%20est%C3%A1ndar-brightgreen)
 
-## 🎯 Características
+Aplicación de escritorio en Python que analiza código **JavaScript** y estima su complejidad temporal: **O(1), O(log n), O(n), O(n log n), O(n²), O(n³) y O(2ⁿ)**.
 
-- ✅ **Red Neuronal Profunda** - 3 capas ocultas (128, 64, 32 neuronas)
-- ✅ **500 Épocas de Entrenamiento** - Convergencia garantizada
-- ✅ **Predicción Precisa** - Detecta O(1), O(log n), O(n), O(n log n), O(n²), O(n³), O(2ⁿ)
-- ✅ **Interfaz Gráfica Moderna** - Tkinter con diseño moderno
-- ✅ **Análisis Detallado** - Extrae 20 características del código
-- ✅ **Backpropagation Completo** - Forward y backward pass implementados
+Proyecto del curso de Análisis y Diseño de Algoritmos (Universidad del Valle).
 
-## 📦 Requisitos
+## ¿Cómo funciona?
 
-- Python 3.7+
-- tkinter (incluido con Python)
-- Sin dependencias externas adicionales
+1. **Extracción de características:** el código se convierte en un vector de 20 rasgos: bucles `for` y `while`, profundidad de anidamiento, llamadas recursivas, operaciones de arreglos (`slice`, `push`…), condicionales, funciones, entre otros.
+2. **Clasificación:** un conjunto de reglas sobre esas características identifica patrones típicos de cada clase, como bucles anidados para O(n²), divide y vencerás con recursión y `slice` para O(n log n), o variables de rango con punto medio para la búsqueda binaria.
+3. **Red neuronal desde cero:** el proyecto incluye una red neuronal implementada sin librerías externas (3 capas ocultas de 128, 64 y 32 neuronas, ReLU, sigmoide y backpropagation), entrenada con ejemplos sintéticos durante 500 épocas.
 
-## 🚀 Instalación
+> **Estado actual:** la clasificación la deciden las reglas. La red neuronal todavía no converge (su pérdida se estanca), así que mejorar su entrenamiento para que participe en la decisión es el siguiente paso del proyecto.
 
-```bash
-# Clonar el repositorio
-git clone https://github.com/tu_usuario/Analizador-Complejidad.git
-cd Analizador-Complejidad
+## Resultados
 
-# Crear entorno virtual
-python -m venv .venv
+Las pruebas automáticas verifican un algoritmo de referencia por cada clase:
 
-# Activar entorno (Windows PowerShell)
-.venv/Scripts/Activate.ps1
+| Algoritmo | Complejidad esperada | Resultado |
+|---|---|---|
+| Suma de dos números | O(1) | ✅ |
+| Búsqueda binaria | O(log n) | ✅ |
+| Búsqueda lineal | O(n) | ✅ |
+| Merge sort | O(n log n) | ✅ |
+| Bubble sort | O(n²) | ✅ |
+| Triple bucle anidado | O(n³) | ✅ |
+| Fibonacci recursivo | O(2ⁿ) | ✅ |
 
-# Activar entorno (macOS/Linux)
-source .venv/bin/activate
+## Requisitos
 
-# Instalar dependencias (opcional)
-pip install -r requirements.txt
-```
+- Python 3.7 o superior
+- `tkinter` (viene incluido con Python en Windows y macOS; en Linux: `sudo apt install python3-tk`)
+- No necesita librerías externas
 
-## 🖥️ Uso
-
-### Opción 1: Interfaz Gráfica
+## Instalación y uso
 
 ```bash
-python main.py
+git clone https://github.com/yangligomez/analizador_complejidad.git
+cd analizador_complejidad
 ```
 
-**Pasos:**
-1. Pega tu código JavaScript en el área de entrada
-2. Haz clic en "🔍 Analizar Complejidad"
-3. Observa el resultado: complejidad, confianza y análisis detallado
-
-### Opción 2: Entrenar la Red Neuronal
+**Abrir la interfaz gráfica:**
 
 ```bash
-python train_500_epochs.py
+python "Modulos Analizadores de complejidad/main.py"
 ```
 
-**Output esperado:**
-```
-======================================================================
-ENTRENAMIENTO DE RED NEURONAL CON 500 ÉPOCAS
-======================================================================
+Pega tu código JavaScript, haz clic en **Analizar Complejidad** y verás la complejidad estimada, la confianza y el detalle del análisis.
 
-✓ Parámetros configurados:
-  - Épocas: 500
-  - Capas ocultas: (128, 64, 32)
-  - Learning rate: 0.01
-  - Tamaño entrada: 20
+**Entrenar la red neuronal (tarda unos 3 minutos):**
 
-📊 Generando datos de entrenamiento (1000 muestras)...
-✓ Datos generados: 1000 muestras
-
-🧠 Iniciando entrenamiento con 500 épocas...
-  Época 50/500 - Pérdida: 0.077211
-  Época 100/500 - Pérdida: 0.077211
-  ...
-  Época 500/500 - Pérdida: 0.077211
-¡Entrenamiento completado!
-
-✓ Entrenamiento completado en 212.77 segundos
+```bash
+python "Modulos Analizadores de complejidad/train_500_epochs.py"
 ```
 
-## 📊 Estructura del Proyecto
+**Ejecutar las pruebas:**
 
-```
-Analizador-Complejidad/
-├── Backend/
-│   └── backend.py           (Red neuronal + extracción de características)
-├── interface/
-│   └── interfaz.py          (GUI Tkinter)
-├── Documentacion/
-│   ├── README.md
-│   └── USAGE_GUIDE.md
-├── Presentacion/
-│   ├── PRESENTACION.md
-│   └── RESUMEN_EJECUTIVO.txt
-├── main.py                  (Punto de entrada)
-├── train_500_epochs.py      (Script de entrenamiento)
-├── ESTRUCTURA_PROYECTO.md   (Diagrama completo)
-├── requirements.txt
-└── .gitignore
+```bash
+python -m unittest discover -s tests -v
 ```
 
-## 🧠 Red Neuronal
-
-### Arquitectura
+## Estructura
 
 ```
-Input (20 características)
-    ↓
-Dense (128 neuronas, ReLU)
-    ↓
-Dense (64 neuronas, ReLU)
-    ↓
-Dense (32 neuronas, ReLU)
-    ↓
-Output (1 neurona, Sigmoid) → [0, 1]
+analizador_complejidad/
+├── Modulos Analizadores de complejidad/
+│   ├── main.py                 # Punto de entrada de la interfaz
+│   ├── train_500_epochs.py     # Entrenamiento de la red neuronal
+│   ├── Backend/backend.py      # Extracción de características, reglas y red neuronal
+│   ├── interface/interfaz.py   # Interfaz gráfica en Tkinter
+│   ├── Documentacion/          # Guía de uso
+│   └── Presentacion/           # Material de presentación del proyecto
+├── tests/                      # Pruebas automáticas
+└── .github/workflows/          # Ejecución de las pruebas en cada cambio
 ```
 
-### Características Extraídas
+## Próximos pasos
 
-1. Número de líneas
-2. Bucles FOR
-3. Bucles WHILE
-4. Bucles anidados
-5. Llamadas recursivas
-6. Operaciones de array
-7. Operaciones de búsqueda
-8. Operaciones de ordenamiento
-9. Profundidad de indentación
-10. Variables declaradas
-... (20 en total)
+- Mejorar el entrenamiento de la red neuronal (normalizar características y ampliar el conjunto de datos) para que participe en la clasificación.
+- Ampliar las pruebas con más variantes de cada algoritmo.
+- Analizar también código en Python.
 
-### Entrenamiento
+## Autor
 
-- **Épocas**: 500
-- **Batch Size**: 100 muestras por época
-- **Learning Rate**: 0.01
-- **Función de Activación**: ReLU (capas ocultas), Sigmoid (salida)
-- **Pérdida Convergida**: 0.077211
-- **Tiempo de Entrenamiento**: ~213 segundos
+**Yang Li Gómez Uribe**, Tecnología en Desarrollo de Software, Universidad del Valle.
 
-## 📈 Resultados
+## Licencia
 
-| Test | Entrada | Salida | Confianza |
-|------|---------|--------|-----------|
-| O(1) | `const x = 5; x++;` | O(1) | 98% |
-| O(n) | `for(let i=0;i<n;i++){}` | O(n) | 91% |
-| O(2ⁿ) | `function fib(n){return fib(n-1)+fib(n-2);}` | O(2ⁿ) | 92% |
-
-## 🐛 Bugs Corregidos
-
-- ✅ **Bug O(1)**: Código Express retornaba O(n) inconsistentemente
-  - **Solución**: Simplificar REGLA 7 para detectar código sin bucles
-
-## 📚 Documentación
-
-- **README.md** - Este archivo
-- **USAGE_GUIDE.md** - Guía detallada de uso
-- **ESTRUCTURA_PROYECTO.md** - Diagrama completo de la arquitectura
-- **PRESENTACION.md** - Presentación formal del proyecto
-
-r
-
-
-
-
-
+[MIT](LICENSE)
